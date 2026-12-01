@@ -37,7 +37,7 @@ In addition to clearly communicating, it's important that we clearly communicate
 - Do not speculate on abstractions for future requirements.
 - Do not claim completion without evidence.
 - Never add a co-author to a commit message.
-- After merging a phase (`feature-workflow` step 12), update roadmap.md: mark it DONE with merge hash and date, add Verified and Shipped as, add Picked up from and Conventions later phases inherit when they apply, promote the next phase to NEXT. Edit no other phase.
+- After merging a phase (`feature-workflow` step 12), update roadmap.md: mark it DONE with merge hash and date, add Verified and Shipped as, add Picked up from and Conventions later phases inherit when they apply, promote the next phase to NEXT (a Paused phase first, removing its Paused line). Edit no other phase.
 - For completed work, concisely restate it but do not overload with response detail.
 
 ## 3. Project facts
@@ -49,6 +49,8 @@ Fill in per project. `feature-workflow` reads these.
 - Reference files: `sample_data/HRMO (3).xls` (raw device export, BIFF2), `sample_data/Appendix-24-Daily-Time-Record-DTR (1).docx` (print template, single copy per A4 page), `sample_data/actual_raw_hand_writtern_dtr.jpg` (filled example).
 - Trust boundaries (step 10 runs `/security-review` when a diff touches these): Excel file import (untrusted file parsing), backup restore (untrusted file input), file system writes (data folder, PDF export, backup), Electron IPC and preload bridge (`contextIsolation` on, `nodeIntegration` off).
 - UI test driver (step 8, only if not `claude-in-chrome`): Playwright (`_electron` launch).
+- Schema: there are no database tables. The schema is the record shapes in `dtr-data.json` (`src/lib/store.js` `emptyData`). Each top-level key (`offices`, `employees`, `punches`, `holidays`, `adjustments`) counts as a table. Changing a key, a record's fields, or `version` is a schema change for `feature-workflow` and `project-workflow`.
+- Users: one admin on one computer. No login, sessions, roles, or permission checks, so the login, logout, and permission safeguards in `feature-workflow` do not apply. Confirmations for destructive actions still apply.
 - Test command (fast unit and integration suite, runs every phase): `npm test` (Vitest).
 - Full E2E command (step 8 decides when it runs): `npm run test:e2e` (Playwright Electron E2E).
 

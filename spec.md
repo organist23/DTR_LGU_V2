@@ -39,6 +39,12 @@ An Electron + React desktop app that imports biometric Excel exports per office,
 - **Weekends and holidays**: a row with night-shift times shows the times and counts like any day. A row with no night-shift times still shows the label.
 - **Days total** uses the same rule as day employees: floor(credited ÷ 480).
 
+## Design references
+Added 2026-12-01 (workflow update). Records the shipped look. No story changes.
+- Design system: `design-system/dtr-analyzer/MASTER.md`, extracted from the shipped CSS.
+- Printed outputs: the DTR (CS Form 48) must match `sample_data/Appendix-24-Daily-Time-Record-DTR (1).docx`, filled like `sample_data/actual_raw_hand_writtern_dtr.jpg`.
+- Screen widths: desktop 1280 × 860 only.
+
 ## User Stories
 
 ### US-1: Import Excel files per office
@@ -257,6 +263,9 @@ Added 2026-11-11 (admin request).
 - [ ] An arrival that is not late is red (`8:00`, or `8:10` at grace 15).
 - [ ] A night-shift arrival or departure is red. Night-shift times stay black.
 - [ ] Red changes any computed value.
+
+## Critical workflows
+None named yet. Added 2026-12-01 (workflow update).
 
 ## Out of Scope
 - Shift patterns other than day (Morning/Afternoon) and night (P.M. start ending on the next A.M.). Changed 2026-11-10: night shift moved into scope (US-13).

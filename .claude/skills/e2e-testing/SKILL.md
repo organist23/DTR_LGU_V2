@@ -20,6 +20,9 @@ adjustments, and holidays. Every pass gets its own empty temp folder through `DT
   `launch(dataDir)`, `importFiles(app, page, paths)`, `employeeButtons(page)`, `tmpDir()`.
 - One spec per phase (`phase<N>.spec.js`). One `test(...)` per user story, named `US-<n> ...`.
   Each "Accepts when" and "Rejects when" line of that story in `spec.md` is one `expect`.
+- This layout replaces `feature-workflow`'s `tests/e2e/features/` layout. A story's spec is every
+  `test('US-<n> ...')` across all files (US-5, US-6, and US-13 span two phases). Run it with
+  `--grep "US-<n> "`, with the trailing space.
 
 ## Isolation
 
@@ -63,9 +66,16 @@ adjustments, and holidays. Every pass gets its own empty temp folder through `DT
   check, render two forms) and confirm the spec goes red, then restore. Still green = rewrite it.
 - **Layout checks are measured, not eyeballed.** One `.dtr-form` per page, and its height
   ≤ 10.69in × 96px (A4 minus 0.5in top and bottom margins). Save a screenshot to
-  `test-results/` and compare it by eye with `sample_data/Appendix-24-Daily-Time-Record-DTR (1).docx`
+  `docs/test-results/screenshots/PHASE-<N>/` (committed, linked from the results file) and compare
+  it by eye with `sample_data/Appendix-24-Daily-Time-Record-DTR (1).docx`
   and `sample_data/actual_raw_hand_writtern_dtr.jpg`. Report any difference instead of
   calling it a match.
+- **Visual pass** (`feature-workflow` step 8): screens at 1280 × 860 only (spec.md Design references).
+  An Electron screen uses the web checklist. Check app screens against
+  `design-system/dtr-analyzer/MASTER.md` and the DTR form against the docx and jpg.
+- **Screenshot baselines**: after the user approves, `toHaveScreenshot` in the story's test, with the
+  window set to 1280 × 860 before the shot. Playwright stores them in `test/e2e/*-snapshots/`, which
+  are committed. No baselines exist for phases 0 to 11. A phase adds them only for the screens it changes.
 - **Print and PDF** (from Phase 1): `webContents.printToPDF` output is checked by page count
   and page size (A4 = 595×842 pt), not only by whether a file exists. Mock `dialog.showSaveDialog`
   and `webContents.print` in main. To see the pages, render the PDF with PyMuPDF (`fitz`) into the scratchpad.
@@ -78,8 +88,8 @@ adjustments, and holidays. Every pass gets its own empty temp folder through `DT
   Each launch writes a Chromium profile there (`DTR_DATA_DIR` is also Electron's `userData`), so
   never create test folders any other way. A previous pass filled the disk with them.
 - Never delete or edit anything under `%APPDATA%\employees-dtr-analyzer\`.
-- Record the pass in `PHASE-<N>-TEST-RESULTS.md`: date, driver, pass/fail per story and per
-  assertion, mutation checks run, and anything left behind.
+- Record the pass in `docs/test-results/PHASE-<N>-TEST-RESULTS.md` as `feature-workflow` step 8
+  says, plus the mutation checks run.
 
 ## Common mistakes
 
